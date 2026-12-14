@@ -1,0 +1,18 @@
+services:
+  portal:
+    build: .
+    image: contour-portal:latest
+    container_name: contour-portal
+    ports:
+      - "8775:8775"
+    environment:
+      # Учебный пароль для новых баз. Не задан — init_db.py сгенерирует случайный
+      # и один раз выведет его в журнал контейнера.
+      - PORTAL_INIT_PASSWORD=${PORTAL_INIT_PASSWORD:-}
+    volumes:
+      # Именованный том: данные SQLite (runtime) переживают пересборку контейнера.
+      - contour_runtime:/app/runtime
+    restart: unless-stopped
+
+volumes:
+  contour_runtime:

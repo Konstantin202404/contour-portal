@@ -1,3 +1,4 @@
 runtime/
+runtime-check/
 __pycache__/
 .env
